@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 3
+  tags:
+  - Bowl
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - Wastafel
+  - Water
+  - UI
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Wastafel
+    uniqueID: 3090327627
+    locked: 0
+  - name: Kompor
+    uniqueID: 1725848937
+    locked: 0
+  - name: Bowl
+    uniqueID: 3349270873
+    locked: 0
+  - name: Bahan
+    uniqueID: 2135036335
+    locked: 0
+  - name: SlotBahan
+    uniqueID: 883633801
+    locked: 0
+  - name: SectionDriying
+    uniqueID: 299990017
+    locked: 0
+  - name: SectionMixing
+    uniqueID: 2763117259
+    locked: 0
+  - name: SectionFermentation
+    uniqueID: 3399232159
+    locked: 0
+  - name: Rak
+    uniqueID: 1354411249
+    locked: 0
+  - name: Slot
+    uniqueID: 3615527601
+    locked: 0
+  - name: Nampan
+    uniqueID: 210302029
+    locked: 0
+  m_RenderingLayers:
+  - Default
