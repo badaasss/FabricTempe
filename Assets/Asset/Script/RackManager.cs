@@ -30,8 +30,7 @@ public class RackManager : MonoBehaviour
         for(int i = 0; i < jumlahrackAvail; i++ )
         {
             FermentationRack RackAvail = GetRackLocked();
-
-                // Ubah statusnya menjadi diisi (misal: Filled atau Occupied)
+            if (RackAvail == null) break;
             RackAvail.currentStateRack = StateRack.Available;
         }
         
@@ -51,11 +50,23 @@ public class RackManager : MonoBehaviour
         {
             // Cari rak pertama yang statusnya Available DAN punya slot kosong
             FermentationRack rakTerpilih = DaftarRack.Find(rack =>rack.currentStateRack == StateRack.Available &&
-                rack.GetAllDataSlotEmpty() != null
+                rack.GetAllDataSlotEmpty().Count > 0
             );
 
             // rakTerpilih akan otomatis bernilai null jika tidak ada rak yang cocok
             return rakTerpilih;
+        }
+    }
+
+    public void ReleaseProductSlot(ProductController product)
+    {
+        foreach (FermentationRack rack in DaftarRack)
+        {
+            DataSlot slot = rack.SlotProduct.Find(data => data.currentProduct == product);
+            if (slot == null) continue;
+            slot.currentProduct = null;
+            slot.currentstateSlotRak = StateSlotRak.Empty;
+            return;
         }
     }
 }

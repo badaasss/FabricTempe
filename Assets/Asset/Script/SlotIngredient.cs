@@ -29,6 +29,8 @@ public class SlotIngredient : InteractableObjet
             }
         }
 
+        if (spawnPoint == null) spawnPoint = transform;
+
     }
     public override void KlikInteract()
     {
@@ -40,6 +42,11 @@ public class SlotIngredient : InteractableObjet
     {
         // Cek apakah ada slot kosong
         SectionMeja sectionMeja = SectionDictionary.instance.getSectionMejaByName(spawnLocation);
+        if (sectionMeja == null || ingredientObject == null)
+        {
+            Debug.LogWarning($"Slot {name} belum memiliki section atau prefab ingredient yang valid.");
+            return;
+        }
         int slotIndex = sectionMeja.GetAvailableSlotIndex();
         if (slotIndex == -1)
         {
@@ -57,10 +64,11 @@ public class SlotIngredient : InteractableObjet
         
         // Setup sorting layer
         SortingGroup sortingGroup = newIngredient.GetComponent<SortingGroup>();
-        if (sortingGroup != null && spawnPoint.GetComponent<SpriteRenderer>() != null)
+        SpriteRenderer spawnRenderer = spawnPoint != null ? spawnPoint.GetComponent<SpriteRenderer>() : null;
+        if (sortingGroup != null && spawnRenderer != null)
         {
-            sortingGroup.sortingLayerName = spawnPoint.GetComponent<SpriteRenderer>().sortingLayerName;
-            sortingGroup.sortingOrder = spawnPoint.GetComponent<SpriteRenderer>().sortingOrder + 1;
+            sortingGroup.sortingLayerName = spawnRenderer.sortingLayerName;
+            sortingGroup.sortingOrder = spawnRenderer.sortingOrder + 1;
         }
 
         // Set nama ingredient

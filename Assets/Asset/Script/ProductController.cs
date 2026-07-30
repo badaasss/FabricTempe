@@ -33,6 +33,8 @@ public class ProductController : InteractableObjet
 {
     public ProductData DataProduct;
     public SpriteRenderer ProductSprite;
+    [Header("Inventory")]
+    [Min(0)] public int sellPrice = 25;
 
     private void Update()
     {
@@ -61,7 +63,13 @@ public class ProductController : InteractableObjet
 
         Debug.Log("Product di klik"+ DataProduct.productType);
 
-        if (DataProduct.lokasiProduct == ProductLocation.InWrapper && RackManager.instance.GetRackTersedia() != null)
+        if (DataProduct.kondisiProduct == StateProduct.complete)
+        {
+            CollectToInventory();
+            return;
+        }
+
+        if (DataProduct.lokasiProduct == ProductLocation.InWrapper && RackManager.instance != null && RackManager.instance.GetRackTersedia() != null)
         {
             FermentationRack RackTersedia = RackManager.instance.GetRackTersedia();
             if (RackTersedia.GetDataSlotEmpty()!= null)
@@ -140,5 +148,20 @@ public void UpdateSprite()
         DataProduct.kondisiProduct = StateProduct.complete;
         UpdateSprite();
         Debug.Log($"Fermentasi selesai untuk {DataProduct.productType}!");
+    }
+
+    public bool CollectToInventory()
+    {
+        if (DataProduct.kondisiProduct != StateProduct.complete || InventoryManager.instance == null)
+            return false;
+
+        ItemType itemType = DataProduct.productType == ProductType.Tape ? ItemType.Tape : ItemType.Tempe;
+        if (!InventoryManager.instance.AddItem(itemType, 1, sellPrice)) return false;
+
+        if (RackManager.instance != null) RackManager.instance.ReleaseProductSlot(this);
+        ProductManager.instance?.RemoveProduct(this);
+        DataProduct.lokasiProduct = ProductLocation.InInventory;
+        Destroy(gameObject);
+        return true;
     }
 }

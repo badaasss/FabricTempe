@@ -66,18 +66,7 @@ public class FermentationRack : MonoBehaviour
         // Mencari slot pertama yang state-nya Empty
         List<DataSlot> slotKosong = SlotProduct.FindAll(slot => slot.currentstateSlotRak == StateSlotRak.Empty);
 
-        if (slotKosong != null)
-        {
-            // Kamu bisa langsung pakai slotKosong ini, misal:
-            // slotKosong.currentProduct = produkBaru;
-            // slotKosong.currentstateSlotRak = StateSlotRak.Filled;
-            return slotKosong;
-        }
-        else
-        {
-            Debug.Log("Semua rak penuh!");
-            return null;
-        }
+        return slotKosong;
     }
     public DataSlot GetDataSlotLocked()
     {
@@ -98,20 +87,13 @@ public class FermentationRack : MonoBehaviour
         // Mencari slot pertama yang state-nya Empty
         List<DataSlot> slotLocked = SlotProduct.FindAll(slot => slot.currentstateSlotRak == StateSlotRak.Locked);
 
-        if (slotLocked != null)
-        {
-            return slotLocked;
-        }
-        else
-        {
-            Debug.Log("Semua rak penuh!");
-            return null;
-        }
+        return slotLocked;
     }
 
     public void OpenSlotLocked(int jumlahOpenSlot)
     {
         List<DataSlot> slotLocked = GetAllDataSlotLocked();
+        if (slotLocked == null) return;
         if (slotLocked.Count < jumlahOpenSlot)
         {
             Debug.Log("slot locked kurang dari jumlah yang mau di buka");

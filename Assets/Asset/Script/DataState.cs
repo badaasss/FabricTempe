@@ -26,6 +26,13 @@ public enum StateSlotRak
     Occupied
 }
 
+public enum LocationCamera
+{
+    Dapur,
+    Rak,
+    Order
+}
+
 public enum ProductLocation
 {
     InWrapper,
@@ -97,6 +104,21 @@ public enum StateVisualIngredient
     mixed,
     cetakan,
     fermented
+}
+
+public enum ItemType
+{
+    Kedelai,
+    Ragi, 
+    singkong,
+
+    Tempe,
+    Tape
+}
+public enum ItemCategory
+{
+    Ingredient, 
+    Product
 }
 
 public enum StateTypeRagi

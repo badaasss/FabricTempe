@@ -100,11 +100,7 @@ public class station : MonoBehaviour
 
     public string getnameBowlStation()
     {
-        for (int i = 0; i < BowlStation.Count; i++)
-        {
-             return "Bowl" + (i + 1); // Return the name of the bowl at index i
-        }
-        return "Bowl";
+        return "Bowl" + (BowlStation.Count + 1);
     }
     }
   

@@ -19,6 +19,8 @@ public class WrapperController : ContainerObject
 
     [Header("Product")]
     public GameObject productPrefab;
+    [Tooltip("Opsional. Jika kosong, hasil default adalah Tempe.")]
+    public RecipeData recipe;
 
 
 
@@ -159,7 +161,8 @@ public bool GenerateProduct()
     // Setup product data
     if (productScript.DataProduct != null)
     {
-        productScript.DataProduct.productType = ProductType.Tempe; // Bisa disesuaikan dengan recipe
+        productScript.DataProduct.productType = recipe != null ? recipe.hasilProduct : ProductType.Tempe;
+        productScript.sellPrice = recipe != null ? recipe.hargaJual : productScript.sellPrice;
     }
     else
     {
@@ -170,7 +173,7 @@ public bool GenerateProduct()
 
     if (ProductManager.instance != null)
     {
-        ProductManager.instance.daftarProduct.Add(productScript);
+        ProductManager.instance.AddProduct(productScript);
     }
     else
     {
@@ -180,10 +183,9 @@ public bool GenerateProduct()
     }
 
 
-    if (GetAvailableRack().GetDataSlotEmpty() != null)
+    FermentationRack availableRack = GetAvailableRack();
+    if (availableRack != null && availableRack.GetDataSlotEmpty() != null)
     {
-
-        FermentationRack availableRack = GetAvailableRack();
 
         DataSlot EmptySlot = availableRack.GetDataSlotEmpty();
 
@@ -212,8 +214,7 @@ public bool GenerateProduct()
 
 
 
-    // Mulai fermentasi
-    // productScript.StartFermentation();
+    productScript.StartFermentation();
 
 
     // if (availableRack != null)

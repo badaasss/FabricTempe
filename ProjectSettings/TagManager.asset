@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Bowl
+  - batas
   layers:
   - Default
   - TransparentFX

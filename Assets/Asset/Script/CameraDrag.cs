@@ -6,9 +6,15 @@ public class CameraDrag : MonoBehaviour
     private Vector3 dragOrigin;
     private Camera cam;
 
+    public GameObject InventoryUI; // Referensi ke UI Inventory
+    [SerializeField] private CameraController cameraController;
+
     private void Start()
     {
         cam = Camera.main;
+
+        if (cameraController == null)
+            cameraController = GetComponent<CameraController>();
     }
 
     private void Update()
@@ -23,15 +29,24 @@ public class CameraDrag : MonoBehaviour
             // Debug.Log("Mulai drag");
         }
 
-        if (Pointer.current.press.isPressed)
+        if (Pointer.current.press.isPressed && !InventoryUI.activeSelf)
         {
             Vector3 difference =
                 dragOrigin - GetPointerWorldPosition();
 
             Vector3 newPosition = transform.position;
 
-            // Hanya geser X
-            newPosition.x += difference.x;
+            // Ambil batas X dari lokasi aktif di CameraController.
+            float targetX = newPosition.x + difference.x;
+            if (cameraController != null &&
+                cameraController.TryGetCurrentDragBounds(
+                    out float minX,
+                    out float maxX))
+            {
+                targetX = Mathf.Clamp(targetX, minX, maxX);
+            }
+
+            newPosition.x = targetX;
 
             // Y dan Z tetap
             newPosition.y = transform.position.y;
